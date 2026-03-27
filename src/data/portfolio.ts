@@ -506,6 +506,14 @@ const LOCALIZED_PROJECTS: LocalizedProject[] = [
         ),
         caption: createLocalizedText("Module Cycle Menstruel", "Menstrual cycle module"),
       },
+      {
+          src: "/images/projects/fondation-alotoya/support-psy.webp",
+          alt: createLocalizedText(
+            "Capture du module support psychologique de la Fondation AloTOYA",
+            "Screenshot of the psychological support module of the AloTOYA Foundation",
+          ),
+          caption: createLocalizedText("Module Cycle Menstruel", "Menstrual cycle module"),
+      },
     ],
   },
   {
