@@ -1,26 +1,232 @@
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Nunito+Sans:wght@300;400;600;700&display=swap");
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #0b1622;
+  --foreground: #f5f1eb;
+  --navy: #0b1622;
+  --navy-light: #122033;
+  --gold: #c4933f;
+  --gold-light: #e0b86a;
+  --white: #f5f1eb;
+  --muted: rgba(245, 241, 235, 0.6);
+  --site-max-width: 1100px;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: "Nunito Sans", sans-serif;
+  --font-serif: "Cormorant Garamond", serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: #0b1622;
+  color: #f5f1eb;
+  font-family: "Nunito Sans", sans-serif;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(196, 147, 63, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(196, 147, 63, 0.02) 1px, transparent 1px);
+  background-size: 50px 50px;
+  z-index: -1;
+  pointer-events: none;
+}
+
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0b1622;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c4933f;
+  border-radius: 2px;
+}
+
+.site-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 60px;
+  width: 100%;
+}
+
+.glass-panel {
+  background: rgba(255, 255, 255, 0.008);
+  backdrop-filter: blur(60px) saturate(300%) brightness(128%) contrast(92%);
+  -webkit-backdrop-filter: blur(60px) saturate(300%) brightness(128%) contrast(92%);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.42),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.06),
+    inset 1px 0 0 rgba(255, 255, 255, 0.15),
+    inset -1px 0 0 rgba(255, 255, 255, 0.03),
+    0 16px 48px rgba(0, 0, 0, 0.30),
+    0 4px 12px rgba(0, 0, 0, 0.14);
+  position: relative;
+  overflow: hidden;
+}
+
+.glass-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.11) 0%,
+    rgba(255, 255, 255, 0.03) 26%,
+    transparent 45%
+  );
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+.liq-btn {
+  display: inline-block;
+  text-decoration: none;
+  font-family: "Nunito Sans", sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 14px 32px;
+  border-radius: 3px;
+  backdrop-filter: blur(60px) saturate(300%) brightness(128%) contrast(92%);
+  -webkit-backdrop-filter: blur(60px) saturate(300%) brightness(128%) contrast(92%);
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+}
+
+.liq-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.12) 0%, transparent 50%);
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+.liq-btn span {
+  position: relative;
+  z-index: 1;
+}
+
+.liq-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+}
+
+.liq-btn.primary {
+  background: rgba(196, 147, 63, 0.12);
+  border: 1px solid rgba(196, 147, 63, 0.40);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 220, 100, 0.28),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.10);
+  color: #f5f1eb;
+}
+
+.liq-btn.secondary {
+  background: rgba(255, 255, 255, 0.008);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.08);
+  color: #f5f1eb;
+}
+
+input,
+textarea {
+  background: rgba(255, 255, 255, 0.008);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.10);
+  backdrop-filter: blur(60px) saturate(300%) brightness(128%) contrast(92%);
+  -webkit-backdrop-filter: blur(60px) saturate(300%) brightness(128%) contrast(92%);
+  color: #f5f1eb;
+  font-family: "Nunito Sans", sans-serif;
+  font-size: 0.88rem;
+  padding: 13px 16px;
+  outline: none;
+  width: 100%;
+  border-radius: 3px;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+input:focus,
+textarea:focus {
+  border-color: rgba(196, 147, 63, 0.6);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 220, 100, 0.15),
+    0 0 0 1px rgba(196, 147, 63, 0.2);
+}
+
+textarea {
+  resize: vertical;
+}
+
+@keyframes heroLoad {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-eyebrow {
+  animation: heroLoad 0.8s ease both;
+}
+
+.hero-h1 {
+  animation: heroLoad 0.8s 0.15s ease both;
+}
+
+.hero-desc {
+  animation: heroLoad 0.8s 0.3s ease both;
+}
+
+.hero-ctas {
+  animation: heroLoad 0.8s 0.45s ease both;
+}
+
+.hero-stats {
+  animation: heroLoad 0.8s 0.6s ease both;
+}
+
+@media (max-width: 1024px) {
+  .site-container {
+    padding: 0 32px;
+  }
+}
+
+@media (max-width: 640px) {
+  .site-container {
+    padding: 0 20px;
+  }
 }
