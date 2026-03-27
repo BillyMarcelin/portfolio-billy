@@ -1,110 +1,71 @@
 // Exporte le type minimal d’un lien de navigation.
 export type NavItem = {
-  // Déclare le libellé visible du lien.
   label: string;
-  // Déclare l’identifiant de section ciblé.
   id: string;
 };
 
 // Exporte le type minimal d’une compétence affichée.
 export type Skill = {
-  // Déclare le nom visible de la compétence.
   name: string;
-  // Déclare le niveau affiché de la compétence.
   level: number;
 };
 
 // Exporte le type d’une capture de projet.
 export type ProjectScreenshot = {
-  // Déclare le chemin public de l’image.
   src: string;
-  // Déclare le texte alternatif de l’image.
   alt: string;
-  // Déclare la légende courte visible sous l’image.
   caption: string;
 };
 
 // Exporte le type minimal d’un projet affiché et détaillable.
 export type Project = {
-  // Déclare l’identifiant stable du projet.
   id: string;
-  // Déclare le slug de routage du projet.
   slug: string;
-  // Déclare le href cible de la fiche projet.
   href: string;
-  // Déclare le numéro éditorial du projet.
   num: string;
-  // Déclare le titre visible du projet.
   title: string;
-  // Déclare la nature courte du projet.
   type: string;
-  // Déclare la description visible du projet.
   desc: string;
-  // Déclare l’accroche courte de la fiche projet.
   pitch: string;
-  // Déclare la période visible du projet.
   period: string;
-  // Déclare le contexte de réalisation.
   context: string;
-  // Déclare les éléments d’accomplissement détaillés.
   achievements: string[];
-  // Déclare les tags visibles du projet.
   tags: string[];
-  // Déclare les captures réelles ou prévues du projet.
   screenshots: ProjectScreenshot[];
-  // Déclare éventuellement si le projet doit être mis en avant sur l’accueil.
   isFeaturedOnHome?: boolean;
 };
 
 // Exporte le type minimal d’une expérience affichée et détaillable.
 export type Experience = {
-  // Déclare l’identifiant stable de l’expérience.
   id: string;
-  // Déclare le slug de routage de l’expérience.
   slug: string;
-  // Déclare le href cible de la fiche expérience.
   href: string;
-  // Déclare le nom de la structure ou du contexte.
   company: string;
-  // Déclare la période visible.
   period: string;
-  // Déclare le rôle visible.
   role: string;
-  // Déclare le résumé court de la fiche expérience.
   summary: string;
-  // Déclare le contexte détaillé.
   context: string;
-  // Déclare la liste des points visibles.
   points: string[];
 };
 
 // Exporte le type minimal d’un service affiché.
 export type Service = {
-  // Déclare l’icône visible du service.
   icon: string;
-  // Déclare le titre visible du service.
   title: string;
-  // Déclare la description visible du service.
   desc: string;
-  // Déclare la liste des éléments visibles du service.
   items: string[];
 };
 
 // Exporte le type minimal d’une entrée de formation.
 export type EducationEntry = {
-  // Déclare l’année visible.
   year: string;
-  // Déclare le diplôme visible.
   degree: string;
-  // Déclare l’établissement visible.
   school: string;
 };
 
 // Exporte le type minimal d’une langue affichée.
 export type LanguageEntry = {
-  // Déclare le nom visible de la langue.
   lang: string;
-  // Déclare le niveau visible.
   level: string;
 };
 
@@ -117,345 +78,153 @@ export const PORTFOLIO_LOCALES = ["fr", "en"] as const;
 // Exporte le type des locales prises en charge.
 export type PortfolioLocale = (typeof PORTFOLIO_LOCALES)[number];
 
-// Déclare la structure minimale d’un texte localisé.
 type LocalizedText = Readonly<Record<PortfolioLocale, string>>;
-
-// Déclare la structure minimale d’une liste de textes localisés.
 type LocalizedTextList = Readonly<Record<PortfolioLocale, readonly string[]>>;
 
-// Déclare la structure minimale d’un item de navigation localisé.
-type LocalizedNavItem = {
-  // Déclare le libellé localisé.
-  label: LocalizedText;
-  // Déclare l’identifiant de section stable.
-  id: string;
-};
-
-// Déclare la structure minimale d’une statistique hero localisée.
-type LocalizedHeroStat = {
-  // Déclare la valeur numérique ou éditoriale stable.
-  value: string;
-  // Déclare le libellé localisé.
-  label: LocalizedText;
-};
-
-// Déclare la structure minimale d’une compétence localisée.
-type LocalizedSkill = {
-  // Déclare le nom localisé de la compétence.
-  name: LocalizedText;
-  // Déclare le niveau stable.
-  level: number;
-};
-
-// Déclare la structure minimale d’une capture de projet localisée.
-type LocalizedProjectScreenshot = {
-  // Déclare le chemin public stable.
-  src: string;
-  // Déclare le texte alternatif localisé.
-  alt: LocalizedText;
-  // Déclare la légende localisée.
-  caption: LocalizedText;
-};
-
-// Déclare la structure minimale d’un projet localisé.
+type LocalizedNavItem = { label: LocalizedText; id: string };
+type LocalizedHeroStat = { value: string; label: LocalizedText };
+type LocalizedSkill = { name: LocalizedText; level: number };
+type LocalizedProjectScreenshot = { src: string; alt: LocalizedText; caption: LocalizedText };
 type LocalizedProject = {
-  // Déclare l’identifiant stable du projet.
   id: string;
-  // Déclare le slug stable du projet.
   slug: string;
-  // Déclare le href stable du projet.
   href: string;
-  // Déclare le numéro éditorial stable.
   num: string;
-  // Déclare le titre localisé du projet.
   title: LocalizedText;
-  // Déclare la nature localisée du projet.
   type: LocalizedText;
-  // Déclare la description localisée du projet.
   desc: LocalizedText;
-  // Déclare l’accroche localisée du projet.
   pitch: LocalizedText;
-  // Déclare la période localisée du projet.
   period: LocalizedText;
-  // Déclare le contexte localisé du projet.
   context: LocalizedText;
-  // Déclare les accomplissements localisés du projet.
   achievements: LocalizedTextList;
-  // Déclare les tags localisés du projet.
   tags: LocalizedTextList;
-  // Déclare les captures localisées du projet.
   screenshots: LocalizedProjectScreenshot[];
-  // Déclare éventuellement si le projet doit être mis en avant sur l’accueil.
   isFeaturedOnHome?: boolean;
 };
-
-// Déclare la structure minimale d’une expérience localisée.
 type LocalizedExperience = {
-  // Déclare l’identifiant stable de l’expérience.
   id: string;
-  // Déclare le slug stable de l’expérience.
   slug: string;
-  // Déclare le href stable de l’expérience.
   href: string;
-  // Déclare le nom localisé de la structure.
   company: LocalizedText;
-  // Déclare la période localisée.
   period: LocalizedText;
-  // Déclare le rôle localisé.
   role: LocalizedText;
-  // Déclare le résumé localisé.
   summary: LocalizedText;
-  // Déclare le contexte localisé.
   context: LocalizedText;
-  // Déclare les points localisés.
   points: LocalizedTextList;
 };
+type LocalizedService = { icon: string; title: LocalizedText; desc: LocalizedText; items: LocalizedTextList };
+type LocalizedEducationEntry = { year: string; degree: LocalizedText; school: LocalizedText };
+type LocalizedLanguageEntry = { lang: LocalizedText; level: LocalizedText };
 
-// Déclare la structure minimale d’un service localisé.
-type LocalizedService = {
-  // Déclare l’icône stable du service.
-  icon: string;
-  // Déclare le titre localisé du service.
-  title: LocalizedText;
-  // Déclare la description localisée du service.
-  desc: LocalizedText;
-  // Déclare les éléments localisés du service.
-  items: LocalizedTextList;
-};
-
-// Déclare la structure minimale d’une entrée de formation localisée.
-type LocalizedEducationEntry = {
-  // Déclare l’année stable.
-  year: string;
-  // Déclare le diplôme localisé.
-  degree: LocalizedText;
-  // Déclare l’établissement localisé.
-  school: LocalizedText;
-};
-
-// Déclare la structure minimale d’une langue localisée.
-type LocalizedLanguageEntry = {
-  // Déclare le nom localisé de la langue.
-  lang: LocalizedText;
-  // Déclare le niveau localisé.
-  level: LocalizedText;
-};
-
-// Exporte le type du contenu texte de la page d’accueil.
 export type HomePageCopy = {
-  // Déclare le surtitre du hero.
   heroEyebrow: string;
-  // Déclare l’identité affichée dans le hero.
   heroIdentity: string;
-  // Déclare la promesse visible du hero.
   heroPromise: string;
-  // Déclare la ligne métier du hero.
   heroRole: string;
-  // Déclare le texte d’appui du hero.
   heroSupportText: string;
-  // Déclare le libellé du CTA principal du hero.
   heroPrimaryCta: string;
-  // Déclare le libellé du CTA secondaire du hero.
   heroSecondaryCta: string;
-  // Déclare le libellé de la section à propos.
   aboutSectionLabel: string;
-  // Déclare la première ligne du titre à propos.
   aboutTitleLine1: string;
-  // Déclare la deuxième ligne du titre à propos.
   aboutTitleLine2: string;
-  // Déclare le libellé de la section expériences.
   experienceSectionLabel: string;
-  // Déclare la première ligne du titre expériences.
   experienceTitleLine1: string;
-  // Déclare la deuxième ligne du titre expériences.
   experienceTitleLine2: string;
-  // Déclare le libellé de la section projets.
   projectsSectionLabel: string;
-  // Déclare la première ligne du titre projets.
   projectsTitleLine1: string;
-  // Déclare la deuxième ligne du titre projets.
   projectsTitleLine2: string;
-  // Déclare le libellé de la section compétences.
   skillsSectionLabel: string;
-  // Déclare la première ligne du titre compétences.
   skillsTitleLine1: string;
-  // Déclare la deuxième ligne du titre compétences.
   skillsTitleLine2: string;
-  // Déclare le libellé de la section services.
   servicesSectionLabel: string;
-  // Déclare la première ligne du titre services.
   servicesTitleLine1: string;
-  // Déclare la deuxième ligne du titre services.
   servicesTitleLine2: string;
-  // Déclare le libellé de la section formation.
   educationLabel: string;
-  // Déclare le libellé de la section langues.
   languagesLabel: string;
-  // Déclare le libellé de la section outils.
   toolsLabel: string;
-  // Déclare la première ligne du titre contact.
   contactTitleLine1: string;
-  // Déclare la deuxième ligne du titre contact.
   contactTitleLine2: string;
-  // Déclare le texte d’introduction du bloc contact.
   contactIntro: string;
-  // Déclare le placeholder du champ nom.
   contactNamePlaceholder: string;
-  // Déclare le placeholder du champ email.
   contactEmailPlaceholder: string;
-  // Déclare le placeholder du champ message.
   contactMessagePlaceholder: string;
-  // Déclare le libellé du bouton d’envoi.
   contactSubmitLabel: string;
-  // Déclare le texte du footer.
   footerRights: string;
 };
 
-// Exporte le type du contenu texte de la page liste des projets.
 export type ProjectsPageCopy = {
-  // Déclare le libellé de retour vers l’accueil.
   backToHomeLabel: string;
-  // Déclare le surtitre de la page projets.
   eyebrow: string;
-  // Déclare le titre principal de la page projets.
   title: string;
-  // Déclare le sous-texte de la page projets.
   subtitle: string;
-  // Déclare le libellé d’appel à l’action des cartes.
   cardCtaLabel: string;
-  // Déclare le titre d’état vide.
   emptyStateTitle: string;
-  // Déclare le texte d’état vide.
   emptyStateDescription: string;
 };
 
-// Exporte le type du contenu texte de la page détail projet.
 export type ProjectDetailPageCopy = {
-  // Déclare le libellé de retour vers l’accueil.
   backToHomeLabel: string;
-  // Déclare le libellé de retour vers la liste des projets.
   backToProjectsLabel: string;
-  // Déclare le libellé du numéro du projet.
   projectNumberLabel: string;
-  // Déclare le libellé du type du projet.
   projectTypeLabel: string;
-  // Déclare le libellé de la période du projet.
   projectPeriodLabel: string;
-  // Déclare le libellé du contexte du projet.
   projectContextLabel: string;
-  // Déclare le libellé des réalisations du projet.
   projectAchievementsLabel: string;
-  // Déclare le libellé des technologies du projet.
   projectTechnologiesLabel: string;
-  // Déclare le libellé de la galerie du projet.
   projectGalleryLabel: string;
-  // Déclare le libellé de la couverture du projet.
   projectCoverLabel: string;
-  // Déclare le libellé des captures secondaires du projet.
   projectScreenshotsLabel: string;
-  // Déclare le titre de non-trouvé.
   notFoundTitle: string;
-  // Déclare le texte de non-trouvé.
   notFoundDescription: string;
 };
 
-// Exporte le type du contenu texte global du portfolio.
 export type PortfolioCopy = {
-  // Déclare le contenu texte de l’accueil.
   home: HomePageCopy;
-  // Déclare le contenu texte de la liste des projets.
   projectsPage: ProjectsPageCopy;
-  // Déclare le contenu texte de la fiche projet.
   projectDetailPage: ProjectDetailPageCopy;
 };
 
-// Déclare un helper minimal pour créer un texte localisé.
 function createLocalizedText(fr: string, en: string): LocalizedText {
-  // Retourne le texte localisé.
   return { fr, en };
 }
 
-// Déclare un helper minimal pour créer une liste de textes localisée.
 function createLocalizedTextList(fr: readonly string[], en: readonly string[]): LocalizedTextList {
-  // Retourne la liste localisée.
   return { fr, en };
 }
 
-// Déclare les liens de navigation localisés.
 const LOCALIZED_NAV_ITEMS: LocalizedNavItem[] = [
-  // Déclare le lien À propos / About.
   { label: createLocalizedText("À propos", "About"), id: "apropos" },
-  // Déclare le lien Expérience / Experience.
   { label: createLocalizedText("Expérience", "Experience"), id: "experience" },
-  // Déclare le lien Projets / Projects.
   { label: createLocalizedText("Projets", "Projects"), id: "projets" },
-  // Déclare le lien Compétences / Skills.
   { label: createLocalizedText("Compétences", "Skills"), id: "competences" },
-  // Déclare le lien Services / Services.
   { label: createLocalizedText("Services", "Services"), id: "services" },
-  // Déclare le lien Contact / Contact.
   { label: createLocalizedText("Contact", "Contact"), id: "contact" },
 ];
 
-// Déclare la description du hero localisée.
-const LOCALIZED_HERO_DESCRIPTION = createLocalizedText(
-  "Développeur front-end avec plus de 16 ans d'expérience — interfaces cohérentes, accessibles et mémorables grâce à ma double compétence développement & design.",
-  "Front-end developer with more than 16 years of experience — coherent, accessible, and memorable interfaces shaped by my dual expertise in development and design.",
-);
+const LOCALIZED_HERO_DESCRIPTION = createLocalizedText("Développeur front-end avec plus de 16 ans d'expérience — interfaces cohérentes, accessibles et mémorables grâce à ma double compétence développement & design.", "Front-end developer with more than 16 years of experience — coherent, accessible, and memorable interfaces shaped by my dual expertise in development and design.");
 
-// Déclare les statistiques rapides localisées du hero.
 const LOCALIZED_HERO_STATS: LocalizedHeroStat[] = [
-  // Déclare la première statistique localisée.
   { value: "16+", label: createLocalizedText("Ans d'expérience", "Years of experience") },
-  // Déclare la deuxième statistique localisée.
   { value: "11+", label: createLocalizedText("Sites réalisés", "Websites delivered") },
-  // Déclare la troisième statistique localisée.
   { value: "17+", label: createLocalizedText("Employés formés", "Employees trained") },
 ];
 
-// Déclare les paragraphes localisés de la section à propos.
-const LOCALIZED_ABOUT_PARAGRAPHS = createLocalizedTextList(
-  [
-    "Je suis Billy Marcelin, développeur front-end et graphiste UI/UX basé à Montréal. Fort d'une double expertise en programmation et en design, je crée des expériences numériques qui allient rigueur technique et sensibilité esthétique.",
-    "Diplômé en Techniques de l'informatique (DEC) du Collège de Rosemont, je maîtrise React, JavaScript, HTML/CSS et de nombreux autres langages.",
-    "Au fil de ma carrière, j'ai travaillé en agence et en consultation — mettant la technologie au service de projets qui ont du sens.",
-  ],
-  [
-    "I am Billy Marcelin, a front-end developer and UI/UX designer based in Montreal. With a dual background in programming and design, I build digital experiences that combine technical rigor with aesthetic sensitivity.",
-    "Graduated in Computer Technology (DCS) from Collège de Rosemont, I work confidently with React, JavaScript, HTML/CSS, and many other languages.",
-    "Throughout my career, I have worked in agencies and consulting — putting technology at the service of meaningful projects.",
-  ],
-);
+const LOCALIZED_ABOUT_PARAGRAPHS = createLocalizedTextList(["Je suis Billy Marcelin, développeur front-end et graphiste UI/UX basé à Montréal. Fort d'une double expertise en programmation et en design, je crée des expériences numériques qui allient rigueur technique et sensibilité esthétique.", "Diplômé en Techniques de l'informatique (DEC) du Collège de Rosemont, je maîtrise React, JavaScript, HTML/CSS et de nombreux autres langages.", "Au fil de ma carrière, j'ai travaillé en agence et en consultation — mettant la technologie au service de projets qui ont du sens."], ["I am Billy Marcelin, a front-end developer and UI/UX designer based in Montreal. With a dual background in programming and design, I build digital experiences that combine technical rigor with aesthetic sensitivity.", "Graduated in Computer Technology (DCS) from Collège de Rosemont, I work confidently with React, JavaScript, HTML/CSS, and many other languages.", "Throughout my career, I have worked in agencies and consulting — putting technology at the service of meaningful projects."]);
 
-// Déclare les compétences localisées.
 const LOCALIZED_SKILLS: LocalizedSkill[] = [
-  // Déclare la première compétence.
   { name: createLocalizedText("React.js / JavaScript", "React.js / JavaScript"), level: 92 },
-  // Déclare la deuxième compétence.
   { name: createLocalizedText("HTML / CSS", "HTML / CSS"), level: 95 },
-  // Déclare la troisième compétence.
   { name: createLocalizedText("Angular", "Angular"), level: 78 },
-  // Déclare la quatrième compétence.
   { name: createLocalizedText("PHP / SQL", "PHP / SQL"), level: 72 },
-  // Déclare la cinquième compétence.
   { name: createLocalizedText("Kotlin / Android", "Kotlin / Android"), level: 68 },
-  // Déclare la sixième compétence.
   { name: createLocalizedText("Flutter / Dart", "Flutter / Dart"), level: 65 },
-  // Déclare la septième compétence.
   { name: createLocalizedText("Adobe Photoshop", "Adobe Photoshop"), level: 88 },
-  // Déclare la huitième compétence.
   { name: createLocalizedText("Adobe Illustrator", "Adobe Illustrator"), level: 84 },
-  // Déclare la neuvième compétence.
   { name: createLocalizedText("UI/UX Design", "UI/UX Design"), level: 90 },
 ];
 
-// Déclare les outils visibles localisés.
-const LOCALIZED_TOOLS = createLocalizedTextList(
-  ["GitLab", "VS Code", "Android Studio", "Unity", "Eclipse", "IntelliJ IDEA", "Bootstrap", "MS Project", "Adobe InDesign", "Figma"],
-  ["GitLab", "VS Code", "Android Studio", "Unity", "Eclipse", "IntelliJ IDEA", "Bootstrap", "MS Project", "Adobe InDesign", "Figma"],
-);
+const LOCALIZED_TOOLS = createLocalizedTextList(["GitLab", "VS Code", "Android Studio", "Unity", "Eclipse", "IntelliJ IDEA", "Bootstrap", "MS Project", "Adobe InDesign", "Figma"], ["GitLab", "VS Code", "Android Studio", "Unity", "Eclipse", "IntelliJ IDEA", "Bootstrap", "MS Project", "Adobe InDesign", "Figma"]);
 
-// Déclare les projets localisés du portfolio.
 const LOCALIZED_PROJECTS: LocalizedProject[] = [
   {
     id: "project-alotoya",
@@ -464,33 +233,11 @@ const LOCALIZED_PROJECTS: LocalizedProject[] = [
     num: "01",
     title: createLocalizedText("Fondation AloTOYA", "AloTOYA Foundation"),
     type: createLocalizedText("App mobile · Bénévolat 2024–2025", "Mobile app · Volunteer work 2024–2025"),
-    desc: createLocalizedText(
-      "Application mobile d'aide et d'orientation : ressources, contacts, modules d'information. Module de suivi du cycle menstruel avec calendrier, journal et rappels.",
-      "Mobile guidance and support application: resources, contacts, and information modules. Includes a menstrual cycle tracking module with calendar, journal, and reminders.",
-    ),
-    pitch: createLocalizedText(
-      "Application mobile d'utilité sociale pensée pour guider, informer et accompagner les utilisatrices.",
-      "A socially useful mobile application designed to guide, inform, and support its users.",
-    ),
+    desc: createLocalizedText("Application mobile d'aide et d'orientation : ressources, contacts, modules d'information. Module de suivi du cycle menstruel avec calendrier, journal et rappels.", "Mobile guidance and support application: resources, contacts, and information modules. Includes a menstrual cycle tracking module with calendar, journal, and reminders."),
+    pitch: createLocalizedText("Application mobile d'utilité sociale pensée pour guider, informer et accompagner les utilisatrices.", "A socially useful mobile application designed to guide, inform, and support its users."),
     period: createLocalizedText("2024–2025", "2024–2025"),
-    context: createLocalizedText(
-      "Projet bénévole orienté impact social, avec un travail centré sur l'expérience mobile, l'accès à l'information et la clarté fonctionnelle.",
-      "Volunteer project focused on social impact, with work centered on mobile experience, access to information, and functional clarity.",
-    ),
-    achievements: createLocalizedTextList(
-      [
-        "Conception UX d'une application orientée aide et orientation.",
-        "Structuration de ressources, contacts et modules d'information.",
-        "Ajout d'un module de suivi du cycle menstruel avec calendrier, journal et rappels.",
-        "Travail d'interface et de cohérence fonctionnelle sur mobile.",
-      ],
-      [
-        "Designed the UX of an application focused on support and guidance.",
-        "Structured resources, contacts, and information modules.",
-        "Added a menstrual cycle tracking module with calendar, journal, and reminders.",
-        "Worked on interface quality and functional consistency on mobile.",
-      ],
-    ),
+    context: createLocalizedText("Projet bénévole orienté impact social, avec un travail centré sur l'expérience mobile, l'accès à l'information et la clarté fonctionnelle.", "Volunteer project focused on social impact, with work centered on mobile experience, access to information, and functional clarity."),
+    achievements: createLocalizedTextList(["Conception UX d'une application orientée aide et orientation.", "Structuration de ressources, contacts et modules d'information.", "Ajout d'un module de suivi du cycle menstruel avec calendrier, journal et rappels.", "Travail d'interface et de cohérence fonctionnelle sur mobile."], ["Designed the UX of an application focused on support and guidance.", "Structured resources, contacts, and information modules.", "Added a menstrual cycle tracking module with calendar, journal, and reminders.", "Worked on interface quality and functional consistency on mobile."]),
     tags: createLocalizedTextList(["UI/UX", "Mobile", "Flutter", "Figma"], ["UI/UX", "Mobile", "Flutter", "Figma"]),
     screenshots: [
       {
@@ -500,19 +247,13 @@ const LOCALIZED_PROJECTS: LocalizedProject[] = [
       },
       {
         src: "/images/projects/fondation-alotoya/cycle-menstruel.webp",
-        alt: createLocalizedText(
-          "Capture du module cycle menstruel de la Fondation AloTOYA",
-          "Screenshot of the AloTOYA Foundation menstrual cycle module",
-        ),
+        alt: createLocalizedText("Capture du module cycle menstruel de la Fondation AloTOYA", "Screenshot of the AloTOYA Foundation menstrual cycle module"),
         caption: createLocalizedText("Module Cycle Menstruel", "Menstrual cycle module"),
       },
       {
-          src: "/images/projects/fondation-alotoya/support-psy.webp",
-          alt: createLocalizedText(
-            "Capture du module support psychologique de la Fondation AloTOYA",
-            "Screenshot of the psychological support module of the AloTOYA Foundation",
-          ),
-          caption: createLocalizedText("Module Support Psychologique", "Psychological Support module"),
+        src: "/images/projects/fondation-alotoya/support-psy.webp",
+        alt: createLocalizedText("Capture du module support psychologique de la Fondation AloTOYA", "Screenshot of the psychological support module of the AloTOYA Foundation"),
+        caption: createLocalizedText("Module Support Psychologique", "Psychological Support module"),
       },
     ],
   },
@@ -523,33 +264,11 @@ const LOCALIZED_PROJECTS: LocalizedProject[] = [
     num: "02",
     title: createLocalizedText("LoueMonChar", "LoueMonChar"),
     type: createLocalizedText("Android (Kotlin) · 2025", "Android (Kotlin) · 2025"),
-    desc: createLocalizedText(
-      "Application Android de location de véhicules. Authentification, catalogue avec réservation, gestion de compte. Architecture MVVM et intégration Retrofit.",
-      "Android vehicle rental application. Authentication, catalog with booking flow, and account management. Built with MVVM architecture and Retrofit integration.",
-    ),
-    pitch: createLocalizedText(
-      "Application Android de location de véhicules avec parcours de réservation structuré et architecture MVVM.",
-      "Android vehicle rental application with a structured booking flow and MVVM architecture.",
-    ),
+    desc: createLocalizedText("Application Android de location de véhicules. Authentification, catalogue avec réservation, gestion de compte. Architecture MVVM et intégration Retrofit.", "Android vehicle rental application. Authentication, catalog with booking flow, and account management. Built with MVVM architecture and Retrofit integration."),
+    pitch: createLocalizedText("Application Android de location de véhicules avec parcours de réservation structuré et architecture MVVM.", "Android vehicle rental application with a structured booking flow and MVVM architecture."),
     period: createLocalizedText("2025", "2025"),
-    context: createLocalizedText(
-      "Projet Android natif focalisé sur la réservation de véhicules, la lisibilité du catalogue et la stabilité technique.",
-      "Native Android project focused on vehicle booking, catalog readability, and technical stability.",
-    ),
-    achievements: createLocalizedTextList(
-      [
-        "Mise en place d'une authentification utilisateur.",
-        "Conception d'un catalogue avec consultation et réservation.",
-        "Gestion de compte et structuration du parcours utilisateur.",
-        "Intégration d'une architecture MVVM et de Retrofit.",
-      ],
-      [
-        "Implemented user authentication.",
-        "Designed a catalog with browsing and booking capabilities.",
-        "Built account management and a structured user flow.",
-        "Integrated MVVM architecture and Retrofit.",
-      ],
-    ),
+    context: createLocalizedText("Projet Android natif focalisé sur la réservation de véhicules, la lisibilité du catalogue et la stabilité technique.", "Native Android project focused on vehicle booking, catalog readability, and technical stability."),
+    achievements: createLocalizedTextList(["Mise en place d'une authentification utilisateur.", "Conception d'un catalogue avec consultation et réservation.", "Gestion de compte et structuration du parcours utilisateur.", "Intégration d'une architecture MVVM et de Retrofit."], ["Implemented user authentication.", "Designed a catalog with browsing and booking capabilities.", "Built account management and a structured user flow.", "Integrated MVVM architecture and Retrofit."]),
     tags: createLocalizedTextList(["Kotlin", "Android", "MVVM", "Retrofit"], ["Kotlin", "Android", "MVVM", "Retrofit"]),
     screenshots: [
       {
@@ -559,17 +278,90 @@ const LOCALIZED_PROJECTS: LocalizedProject[] = [
       },
       {
         src: "/images/projects/louemonchar/marques.webp",
-        alt: createLocalizedText(
-            "Capture du catalogue des logos des véhicules de l’application LoueMonChar",
-            "Screenshot of the LoueMonChar vehicle catalog"),
+        alt: createLocalizedText("Capture du catalogue des logos des véhicules de l’application LoueMonChar", "Screenshot of the LoueMonChar vehicle catalog"),
         caption: createLocalizedText("Catalogue des logos des véhicules", "Vehicle catalog logos"),
       },
       {
         src: "/images/projects/louemonchar/cars.webp",
-        alt: createLocalizedText(
-            "Capture du design de la page des véhicules de l’application LoueMonChar",
-            "Screenshot of the vehicle page design in the LoueMonChar app"),
-        caption: createLocalizedText("véhicules", "Vehicle"),
+        alt: createLocalizedText("Capture du design de la page des véhicules de l’application LoueMonChar", "Screenshot of the vehicle page design in the LoueMonChar app"),
+        caption: createLocalizedText("Véhicules", "Vehicle"),
+      },
+    ],
+  },
+  {
+    id: "project-afpec",
+    slug: "afpec",
+    href: "/projets/afpec",
+    num: "03",
+    title: createLocalizedText("AFPEC", "AFPEC"),
+    type: createLocalizedText("Identité visuelle & site web · Mandat client", "Visual identity & website · Client mandate"),
+    desc: createLocalizedText("Refonte de logo, supports imprimés et site vitrine pour une institution de formation professionnelle.", "Logo redesign, printed materials and a showcase website for a professional training institution."),
+    pitch: createLocalizedText("Unifier l’identité, les supports de communication et la présence web d’un établissement de formation.", "Unify the identity, communication materials and web presence of an educational institution."),
+    period: createLocalizedText("Mandat client", "Client mandate"),
+    context: createLocalizedText("Projet réalisé pour l’AFPEC, avec un fort besoin de cohérence entre l’image institutionnelle, les supports de communication et le site web.", "A project completed for the Academy for Executive Training and Development, with a strong need for consistency across institutional image, communication materials and website."),
+    achievements: createLocalizedTextList(["Refonte du logo et consolidation d’une base visuelle plus cohérente.", "Conception de flyers, brochures et supports imprimés prêts pour l’institution.", "Conception, développement et mise en ligne d’un site vitrine responsive.", "Corrections, optimisation et livraison d’une base éditoriale réutilisable."], ["Logo redesign and consolidation of a more coherent visual foundation.", "Design of flyers, brochures and institution-ready printed materials.", "Design, development and launch of a responsive showcase website.", "Corrections, optimization and delivery of a reusable editorial base."]),
+    tags: createLocalizedTextList(["React.js", "Illustrator", "Photoshop", "InDesign"], ["React.js", "Illustrator", "Photoshop", "InDesign"]),
+    screenshots: [
+      {
+        src: "/images/projects/afpec/cover.webp",
+        alt: createLocalizedText("Couverture du projet AFPEC", "AFPEC project cover"),
+        caption: createLocalizedText("Couverture", "Cover"),
+      },
+      {
+        src: "/images/projects/afpec/website.webp",
+        alt: createLocalizedText("Capture du site web AFPEC", "AFPEC website screenshot"),
+        caption: createLocalizedText("Site web", "Website"),
+      },
+      {
+        src: "/images/projects/afpec/documents.webp",
+        alt: createLocalizedText("Capture des documents AFPEC", "AFPEC document screenshot"),
+        caption: createLocalizedText("Documents", "Documents"),
+      },
+      {
+        src: "/images/projects/afpec/banner.webp",
+        alt: createLocalizedText("Bannière du projet AFPEC", "AFPEC project banner"),
+        caption: createLocalizedText("Bannière", "Banner"),
+      },
+    ],
+  },
+  {
+    id: "project-anne-marie-desvarieux",
+    slug: "maison-menagere-anne-marie-desvarieux",
+    href: "/projets/maison-menagere-anne-marie-desvarieux",
+    num: "04",
+    title: createLocalizedText("Maison Ménagère Anne Marie Desvarieux", "Maison Ménagère Anne Marie Desvarieux"),
+    type: createLocalizedText("Identité visuelle & site web · Mandat client", "Visual identity & website · Client mandate"),
+    desc: createLocalizedText("Refonte d’identité, supports de communication et site web pour une école de mode et d’arts culinaires.", "Identity redesign, communication materials and website for a fashion and culinary arts school."),
+    pitch: createLocalizedText("Moderniser l’image d’un établissement historique tout en préservant ses racines éducatives.", "Modernize the image of a historic institution while preserving its educational roots."),
+    period: createLocalizedText("Mandat client", "Client mandate"),
+    context: createLocalizedText("Projet d’image de marque et de présence numérique pour une école privée reconnue à Port-au-Prince, avec un fort besoin de cohérence entre imprimés, signalétique et web.", "A branding and digital presence project for a well-known private school in Port-au-Prince, with a strong need for consistency across print, signage and web."),
+    achievements: createLocalizedTextList(["Refonte du logo et rafraîchissement de l’univers visuel de l’institution.", "Conception de flyers, brochures, affiches et supports de communication.", "Conception et intégration d’un site vitrine en HTML, Bootstrap et JavaScript.", "Préparation de livrables imprimés et numériques cohérents."], ["Logo redesign and refresh of the institution visual universe.", "Design of flyers, brochures, posters and communication materials.", "Design and integration of a showcase website in HTML, Bootstrap and JavaScript.", "Preparation of coherent print and digital deliverables."]),
+    tags: createLocalizedTextList(["HTML", "Bootstrap", "JavaScript", "Illustrator"], ["HTML", "Bootstrap", "JavaScript", "Illustrator"]),
+    screenshots: [
+      {
+        src: "/images/projects/maison-menagere-anne-marie-desvarieux/cover.webp",
+        alt: createLocalizedText("Couverture du projet Maison Ménagère Anne Marie Desvarieux", "Maison Ménagère Anne Marie Desvarieux project cover"),
+        caption: createLocalizedText("Couverture", "Cover"),
+      },
+      {
+        src: "/images/projects/maison-menagere-anne-marie-desvarieux/website.webp",
+        alt: createLocalizedText("Capture du site web Maison Ménagère Anne Marie Desvarieux", "Maison Ménagère Anne Marie Desvarieux website screenshot"),
+        caption: createLocalizedText("Site web", "Website"),
+      },
+      {
+        src: "/images/projects/maison-menagere-anne-marie-desvarieux/documents.webp",
+        alt: createLocalizedText("Capture des documents Maison Ménagère Anne Marie Desvarieux", "Maison Ménagère Anne Marie Desvarieux document screenshot"),
+        caption: createLocalizedText("Documents", "Documents"),
+      },
+      {
+        src: "/images/projects/maison-menagere-anne-marie-desvarieux/flyer.webp",
+        alt: createLocalizedText("Flyer Maison Ménagère Anne Marie Desvarieux", "Maison Ménagère Anne Marie Desvarieux flyer"),
+        caption: createLocalizedText("Flyer", "Flyer"),
+      },
+      {
+        src: "/images/projects/maison-menagere-anne-marie-desvarieux/banner.webp",
+        alt: createLocalizedText("Bannière Maison Ménagère Anne Marie Desvarieux", "Maison Ménagère Anne Marie Desvarieux banner"),
+        caption: createLocalizedText("Bannière", "Banner"),
       },
     ],
   },
@@ -577,36 +369,14 @@ const LOCALIZED_PROJECTS: LocalizedProject[] = [
     id: "project-bibliotheque-angular",
     slug: "bibliotheque-angular",
     href: "/projets/bibliotheque-angular",
-    num: "03",
+    num: "05",
     title: createLocalizedText("Bibliothèque Angular", "Angular Library"),
     type: createLocalizedText("Application Web · 2023", "Web application · 2023"),
-    desc: createLocalizedText(
-      "Application de gestion de bibliothèque avec composants, routing, formulaires et validations. Catalogue avec recherche/filtre avancé et gestion des prêts.",
-      "Library management application with components, routing, forms, and validations. Includes a catalog with advanced search/filtering and loan management.",
-    ),
-    pitch: createLocalizedText(
-      "Application web de gestion de bibliothèque construite autour d'un catalogue exploitable et d'une logique de prêt claire.",
-      "Library management web application built around an effective catalog and a clear loan workflow.",
-    ),
+    desc: createLocalizedText("Application de gestion de bibliothèque avec composants, routing, formulaires et validations. Catalogue avec recherche/filtre avancé et gestion des prêts.", "Library management application with components, routing, forms, and validations. Includes a catalog with advanced search/filtering and loan management."),
+    pitch: createLocalizedText("Application web de gestion de bibliothèque construite autour d'un catalogue exploitable et d'une logique de prêt claire.", "Library management web application built around an effective catalog and a clear loan workflow."),
     period: createLocalizedText("2023", "2023"),
-    context: createLocalizedText(
-      "Projet web centré sur la structuration front-end, le routing et les interactions de formulaires.",
-      "Web project centered on front-end structure, routing, and form interactions.",
-    ),
-    achievements: createLocalizedTextList(
-      [
-        "Création d'une application Angular structurée par composants.",
-        "Mise en place du routing et des formulaires avec validations.",
-        "Ajout d'un catalogue avec recherche et filtres avancés.",
-        "Gestion fonctionnelle des prêts et du suivi utilisateur.",
-      ],
-      [
-        "Built an Angular application structured with components.",
-        "Implemented routing and validated forms.",
-        "Added a catalog with search and advanced filters.",
-        "Implemented loan management and user tracking features.",
-      ],
-    ),
+    context: createLocalizedText("Projet web centré sur la structuration front-end, le routing et les interactions de formulaires.", "Web project centered on front-end structure, routing, and form interactions."),
+    achievements: createLocalizedTextList(["Création d'une application Angular structurée par composants.", "Mise en place du routing et des formulaires avec validations.", "Ajout d'un catalogue avec recherche et filtres avancés.", "Gestion fonctionnelle des prêts et du suivi utilisateur."], ["Built an Angular application structured with components.", "Implemented routing and validated forms.", "Added a catalog with search and advanced filters.", "Implemented loan management and user tracking features."]),
     tags: createLocalizedTextList(["Angular", "TypeScript", "UX"], ["Angular", "TypeScript", "UX"]),
     screenshots: [
       {
@@ -630,36 +400,14 @@ const LOCALIZED_PROJECTS: LocalizedProject[] = [
     id: "project-zombie-attack",
     slug: "zombie-attack",
     href: "/projets/zombie-attack",
-    num: "04",
+    num: "06",
     title: createLocalizedText("Zombie Attack", "Zombie Attack"),
     type: createLocalizedText("Jeu Unity (C#) · 2023", "Unity game (C#) · 2023"),
-    desc: createLocalizedText(
-      "Jeu développé sous Unity. Scripts C# pour déplacements, collisions, logique de jeu. Système de score et gestion des ennemis.",
-      "Game developed in Unity. C# scripts for movement, collisions, and gameplay logic. Includes a scoring system and enemy management.",
-    ),
-    pitch: createLocalizedText(
-      "Prototype de jeu Unity avec logique de déplacement, collisions, ennemis et score.",
-      "Unity game prototype with movement logic, collisions, enemies, and scoring.",
-    ),
+    desc: createLocalizedText("Jeu développé sous Unity. Scripts C# pour déplacements, collisions, logique de jeu. Système de score et gestion des ennemis.", "Game developed in Unity. C# scripts for movement, collisions, and gameplay logic. Includes a scoring system and enemy management."),
+    pitch: createLocalizedText("Prototype de jeu Unity avec logique de déplacement, collisions, ennemis et score.", "Unity game prototype with movement logic, collisions, enemies, and scoring."),
     period: createLocalizedText("2023", "2023"),
-    context: createLocalizedText(
-      "Projet orienté game development, avec accent sur la logique interactive et la structuration des scripts.",
-      "Game development project focused on interactive logic and script structure.",
-    ),
-    achievements: createLocalizedTextList(
-      [
-        "Développement du gameplay sous Unity.",
-        "Création de scripts C# pour déplacements et collisions.",
-        "Ajout d'un système de score.",
-        "Gestion de la logique des ennemis et du déroulement de partie.",
-      ],
-      [
-        "Developed gameplay in Unity.",
-        "Created C# scripts for movement and collisions.",
-        "Added a scoring system.",
-        "Handled enemy logic and game flow.",
-      ],
-    ),
+    context: createLocalizedText("Projet orienté game development, avec accent sur la logique interactive et la structuration des scripts.", "Game development project focused on interactive logic and script structure."),
+    achievements: createLocalizedTextList(["Développement du gameplay sous Unity.", "Création de scripts C# pour déplacements et collisions.", "Ajout d'un système de score.", "Gestion de la logique des ennemis et du déroulement de partie."], ["Developed gameplay in Unity.", "Created C# scripts for movement and collisions.", "Added a scoring system.", "Handled enemy logic and game flow."]),
     tags: createLocalizedTextList(["Unity", "C#", "Game Dev"], ["Unity", "C#", "Game Dev"]),
     screenshots: [
       {
@@ -679,9 +427,80 @@ const LOCALIZED_PROJECTS: LocalizedProject[] = [
       },
     ],
   },
+  {
+    id: "project-maurice-sixto",
+    slug: "fondation-maurice-sixto",
+    href: "/projets/fondation-maurice-sixto",
+    num: "07",
+    title: createLocalizedText("Fondation Maurice Sixto", "Maurice Sixto Foundation"),
+    type: createLocalizedText("Identité visuelle & site web · Mandat client", "Visual identity & website · Client mandate"),
+    desc: createLocalizedText("Refonte d’identité, documents institutionnels et site web pour une fondation engagée en éducation, culture et droits humains.", "Identity redesign, institutional documents and website for a foundation engaged in education, culture and human rights."),
+    pitch: createLocalizedText("Donner à la fondation une présence visuelle plus claire, plus cohérente et plus crédible.", "Give the foundation a clearer, more coherent and more credible visual presence."),
+    period: createLocalizedText("Mandat client", "Client mandate"),
+    context: createLocalizedText("Projet global de communication pour une institution sans but lucratif, combinant identité, supports imprimés, communication interne et site vitrine.", "A global communication project for a non-profit institution, combining identity, printed materials, internal communication and a showcase website."),
+    achievements: createLocalizedTextList(["Création complète du logo et de ses variantes d’usage.", "Conception de cartes d’affaires, flyers, brochures et documents institutionnels.", "Production de supports de communication internes et externes.", "Conception et développement du site vitrine de la fondation."], ["Complete logo design and usage variants.", "Creation of business cards, flyers, brochures and institutional documents.", "Production of internal and external communication materials.", "Design and development of the foundation showcase website."]),
+    tags: createLocalizedTextList(["HTML", "CSS", "Illustrator", "InDesign"], ["HTML", "CSS", "Illustrator", "InDesign"]),
+    screenshots: [
+      {
+        src: "/images/projects/fondation-maurice-sixto/cover.webp",
+        alt: createLocalizedText("Couverture du projet Fondation Maurice Sixto", "Maurice Sixto Foundation project cover"),
+        caption: createLocalizedText("Couverture", "Cover"),
+      },
+      {
+        src: "/images/projects/fondation-maurice-sixto/website.webp",
+        alt: createLocalizedText("Capture du site web Fondation Maurice Sixto", "Maurice Sixto Foundation website screenshot"),
+        caption: createLocalizedText("Site web", "Website"),
+      },
+      {
+        src: "/images/projects/fondation-maurice-sixto/documents.webp",
+        alt: createLocalizedText("Capture des documents Fondation Maurice Sixto", "Maurice Sixto Foundation document screenshot"),
+        caption: createLocalizedText("Documents", "Documents"),
+      },
+      {
+        src: "/images/projects/fondation-maurice-sixto/banner.webp",
+        alt: createLocalizedText("Bannière Fondation Maurice Sixto", "Maurice Sixto Foundation banner"),
+        caption: createLocalizedText("Bannière", "Banner"),
+      },
+    ],
+  },
+  {
+    id: "project-etreayisyen",
+    slug: "fondation-etreayisyen",
+    href: "/projets/fondation-etreayisyen",
+    num: "08",
+    title: createLocalizedText("Fondation ÊtreAyisyen", "ÊtreAyisyen Foundation"),
+    type: createLocalizedText("Communication visuelle éditoriale · Mandat associatif", "Editorial visual communication · Association mandate"),
+    desc: createLocalizedText("Communication visuelle, journal bimensuel, affiches, brochures et visuels numériques pour une fondation tournée vers l’entrepreneuriat et l’éducation.", "Visual communication, bi-monthly newspaper, posters, brochures and digital visuals for a foundation focused on entrepreneurship and education."),
+    pitch: createLocalizedText("Structurer une production éditoriale et graphique récurrente dans un contexte associatif.", "Structure recurring editorial and graphic production within an association context."),
+    period: createLocalizedText("Mandat associatif", "Association mandate"),
+    context: createLocalizedText("Projet centré sur la production graphique et éditoriale de la fondation, avec un fort besoin de continuité entre journal, affiches, brochures et supports numériques.", "A project centered on the foundation graphic and editorial production, with a strong need for continuity across newspaper, posters, brochures and digital materials."),
+    achievements: createLocalizedTextList(["Direction visuelle et mise en page du journal bimensuel Le Défi.", "Création d’affiches internes et externes pour des campagnes de communication.", "Production de flyers, brochures et visuels pour les réseaux sociaux.", "Conception de mockups et d’éléments graphiques destinés au web."], ["Visual direction and layout of the bi-monthly newspaper Le Défi.", "Creation of internal and external posters for communication campaigns.", "Production of flyers, brochures and social media visuals.", "Design of mockups and graphic elements intended for the web."]),
+    tags: createLocalizedTextList(["InDesign", "Photoshop", "Illustrator", "Éditorial"], ["InDesign", "Photoshop", "Illustrator", "Editorial"]),
+    screenshots: [
+      {
+        src: "/images/projects/fondation-etreayisyen/cover.webp",
+        alt: createLocalizedText("Couverture du projet Fondation ÊtreAyisyen", "ÊtreAyisyen Foundation project cover"),
+        caption: createLocalizedText("Couverture", "Cover"),
+      },
+      {
+        src: "/images/projects/fondation-etreayisyen/web-design.webp",
+        alt: createLocalizedText("Capture du web design Fondation ÊtreAyisyen", "ÊtreAyisyen Foundation web design screenshot"),
+        caption: createLocalizedText("Web design", "Web design"),
+      },
+      {
+        src: "/images/projects/fondation-etreayisyen/documents.webp",
+        alt: createLocalizedText("Capture du journal et des documents Fondation ÊtreAyisyen", "ÊtreAyisyen Foundation newspaper and documents screenshot"),
+        caption: createLocalizedText("Documents", "Documents"),
+      },
+      {
+        src: "/images/projects/fondation-etreayisyen/banner.webp",
+        alt: createLocalizedText("Bannière Fondation ÊtreAyisyen", "ÊtreAyisyen Foundation banner"),
+        caption: createLocalizedText("Bannière", "Banner"),
+      },
+    ],
+  },
 ];
 
-// Déclare les expériences localisées du portfolio.
 const LOCALIZED_EXPERIENCES: LocalizedExperience[] = [
   {
     id: "experience-original",
@@ -690,26 +509,9 @@ const LOCALIZED_EXPERIENCES: LocalizedExperience[] = [
     company: createLocalizedText("Les Galeries d'art L'Original", "Les Galeries d'art L'Original"),
     period: createLocalizedText("Mai 2025 – Mars 2026", "May 2025 – Mar. 2026"),
     role: createLocalizedText("Stage & Emploi — Soutien technologique", "Internship & Employment — Technology support"),
-    summary: createLocalizedText(
-      "Soutien technologique transverse sur des besoins opérationnels, web et inventaire.",
-      "Cross-functional technology support for operational, web, and inventory needs.",
-    ),
-    context: createLocalizedText(
-      "Intervention de soutien technologique couvrant plusieurs fonctions internes : comptabilité, RH, site web et inventaire.",
-      "Technology support work spanning several internal functions: accounting, HR, website, and inventory.",
-    ),
-    points: createLocalizedTextList(
-      [
-        "Soutien technologique : comptabilité, RH, site web, inventaire",
-        "Mise à jour du contenu web, corrections et suivi technique",
-        "Suivi des stocks via la plateforme interne",
-      ],
-      [
-        "Technology support: accounting, HR, website, and inventory",
-        "Updated web content, fixes, and technical follow-up",
-        "Tracked inventory through the internal platform",
-      ],
-    ),
+    summary: createLocalizedText("Soutien technologique transverse sur des besoins opérationnels, web et inventaire.", "Cross-functional technology support for operational, web, and inventory needs."),
+    context: createLocalizedText("Intervention de soutien technologique couvrant plusieurs fonctions internes : comptabilité, RH, site web et inventaire.", "Technology support work spanning several internal functions: accounting, HR, website, and inventory."),
+    points: createLocalizedTextList(["Soutien technologique : comptabilité, RH, site web, inventaire", "Mise à jour du contenu web, corrections et suivi technique", "Suivi des stocks via la plateforme interne"], ["Technology support: accounting, HR, website, and inventory", "Updated web content, fixes, and technical follow-up", "Tracked inventory through the internal platform"]),
   },
   {
     id: "experience-consultant-independant",
@@ -718,26 +520,9 @@ const LOCALIZED_EXPERIENCES: LocalizedExperience[] = [
     company: createLocalizedText("Consultant Web Indépendant", "Independent Web Consultant"),
     period: createLocalizedText("Mars 2020 – Janv. 2025", "Mar. 2020 – Jan. 2025"),
     role: createLocalizedText("Conception web & accompagnement client", "Web design & client support"),
-    summary: createLocalizedText(
-      "Conception de sites et accompagnement numérique pour plusieurs clients et organismes.",
-      "Website design and digital support for several clients and organizations.",
-    ),
-    context: createLocalizedText(
-      "Activité indépendante mêlant production web, accompagnement client, identité visuelle et support numérique.",
-      "Independent practice combining web production, client support, visual identity work, and digital assistance.",
-    ),
-    points: createLocalizedTextList(
-      [
-        "Conception de sites web, support numérique et accompagnement client",
-        "Sites réalisés pour AFPEC et Fondation Maurice Sixto",
-        "Identité visuelle, supports marketing et réseaux sociaux",
-      ],
-      [
-        "Designed websites, provided digital support, and guided clients",
-        "Delivered websites for AFPEC and Fondation Maurice Sixto",
-        "Worked on visual identity, marketing assets, and social media",
-      ],
-    ),
+    summary: createLocalizedText("Conception de sites et accompagnement numérique pour plusieurs clients et organismes.", "Website design and digital support for several clients and organizations."),
+    context: createLocalizedText("Activité indépendante mêlant production web, accompagnement client, identité visuelle et support numérique.", "Independent practice combining web production, client support, visual identity work, and digital assistance."),
+    points: createLocalizedTextList(["Conception de sites web, support numérique et accompagnement client", "Sites réalisés pour AFPEC et Fondation Maurice Sixto", "Identité visuelle, supports marketing et réseaux sociaux"], ["Designed websites, provided digital support, and guided clients", "Delivered websites for AFPEC and Fondation Maurice Sixto", "Worked on visual identity, marketing assets, and social media"]),
   },
   {
     id: "experience-geninov",
@@ -746,26 +531,9 @@ const LOCALIZED_EXPERIENCES: LocalizedExperience[] = [
     company: createLocalizedText("GENINOV", "GENINOV"),
     period: createLocalizedText("Janv. 2018 – Juil. 2020", "Jan. 2018 – Jul. 2020"),
     role: createLocalizedText("UI/UX Designer — Collaboration développement", "UI/UX Designer — Development collaboration"),
-    summary: createLocalizedText(
-      "Production de wireframes, maquettes et prototypes au service de l'équipe de développement.",
-      "Produced wireframes, mockups, and prototypes for the development team.",
-    ),
-    context: createLocalizedText(
-      "Collaboration design-développement autour de la cohérence visuelle, des prototypes et de l'accessibilité.",
-      "Design-development collaboration focused on visual consistency, prototyping, and accessibility.",
-    ),
-    points: createLocalizedTextList(
-      [
-        "Wireframes, maquettes et prototypes interactifs",
-        "Collaboration avec l'équipe de développement",
-        "Amélioration de la cohérence visuelle et de l'accessibilité",
-      ],
-      [
-        "Created wireframes, mockups, and interactive prototypes",
-        "Collaborated with the development team",
-        "Improved visual consistency and accessibility",
-      ],
-    ),
+    summary: createLocalizedText("Production de wireframes, maquettes et prototypes au service de l'équipe de développement.", "Produced wireframes, mockups, and prototypes for the development team."),
+    context: createLocalizedText("Collaboration design-développement autour de la cohérence visuelle, des prototypes et de l'accessibilité.", "Design-development collaboration focused on visual consistency, prototyping, and accessibility."),
+    points: createLocalizedTextList(["Wireframes, maquettes et prototypes interactifs", "Collaboration avec l'équipe de développement", "Amélioration de la cohérence visuelle et de l'accessibilité"], ["Created wireframes, mockups, and interactive prototypes", "Collaborated with the development team", "Improved visual consistency and accessibility"]),
   },
   {
     id: "experience-orbit-image",
@@ -774,28 +542,9 @@ const LOCALIZED_EXPERIENCES: LocalizedExperience[] = [
     company: createLocalizedText("Agence Orbit Image", "Orbit Image Agency"),
     period: createLocalizedText("Mars 2013 – Oct. 2017", "Mar. 2013 – Oct. 2017"),
     role: createLocalizedText("Développeur Web / Webmaster", "Web Developer / Webmaster"),
-    summary: createLocalizedText(
-      "Développement web multi-clients, identité visuelle et accompagnement opérationnel.",
-      "Multi-client web development, visual identity work, and operational support.",
-    ),
-    context: createLocalizedText(
-      "Travail en agence sur des sites clients, des interfaces conviviales et des supports de communication visuelle.",
-      "Agency work on client websites, user-friendly interfaces, and visual communication assets.",
-    ),
-    points: createLocalizedTextList(
-      [
-        "Développement de 11+ sites web pour divers clients",
-        "Infrastructure & UX : interfaces conviviales",
-        "Identité visuelle : logos, affichage, bannières",
-        "Formation de 17+ employés chez les clients",
-      ],
-      [
-        "Developed 11+ websites for various clients",
-        "Handled infrastructure and UX with user-friendly interfaces",
-        "Created visual identity assets: logos, signage, and banners",
-        "Trained 17+ employees on client-side workflows",
-      ],
-    ),
+    summary: createLocalizedText("Développement web multi-clients, identité visuelle et accompagnement opérationnel.", "Multi-client web development, visual identity work, and operational support."),
+    context: createLocalizedText("Travail en agence sur des sites clients, des interfaces conviviales et des supports de communication visuelle.", "Agency work on client websites, user-friendly interfaces, and visual communication assets."),
+    points: createLocalizedTextList(["Développement de 11+ sites web pour divers clients", "Infrastructure & UX : interfaces conviviales", "Identité visuelle : logos, affichage, bannières", "Formation de 17+ employés chez les clients"], ["Developed 11+ websites for various clients", "Handled infrastructure and UX with user-friendly interfaces", "Created visual identity assets: logos, signage, and banners", "Trained 17+ employees on client-side workflows"]),
   },
   {
     id: "experience-fea",
@@ -804,110 +553,39 @@ const LOCALIZED_EXPERIENCES: LocalizedExperience[] = [
     company: createLocalizedText("Fondation EtreAyisyen (FEA)", "Fondation EtreAyisyen (FEA)"),
     period: createLocalizedText("Fév. 2010 – Déc. 2012", "Feb. 2010 – Dec. 2012"),
     role: createLocalizedText("Responsable graphique et numérique", "Graphic and digital lead"),
-    summary: createLocalizedText(
-      "Responsabilité graphique, numérique et éditoriale dans un cadre associatif.",
-      "Graphic, digital, and editorial responsibility within a non-profit context.",
-    ),
-    context: createLocalizedText(
-      "Mission couvrant mise en page, animation numérique et maintenance du parc informatique.",
-      "Role covering layout production, digital communication, and computer fleet maintenance.",
-    ),
-    points: createLocalizedTextList(
-      [
-        'Mise en page mensuelle du journal "Le Défi" (20 pages)',
-        "Animation stratégique des réseaux sociaux",
-        "Administration et maintenance du parc informatique",
-      ],
-      [
-        'Produced the monthly layout for the "Le Défi" newspaper (20 pages)',
-        "Led social media communication strategically",
-        "Administered and maintained the computer fleet",
-      ],
-    ),
+    summary: createLocalizedText("Responsabilité graphique, numérique et éditoriale dans un cadre associatif.", "Graphic, digital, and editorial responsibility within a non-profit context."),
+    context: createLocalizedText("Mission couvrant mise en page, animation numérique et maintenance du parc informatique.", "Role covering layout production, digital communication, and computer fleet maintenance."),
+    points: createLocalizedTextList(["Mise en page mensuelle du journal \"Le Défi\" (20 pages)", "Animation stratégique des réseaux sociaux", "Administration et maintenance du parc informatique"], ["Produced the monthly layout for the \"Le Défi\" newspaper (20 pages)", "Led social media communication strategically", "Administered and maintained the computer fleet"]),
   },
 ];
 
-// Déclare les services localisés du portfolio.
 const LOCALIZED_SERVICES: LocalizedService[] = [
   {
     icon: "⚡",
     title: createLocalizedText("Développement Web Front-End", "Front-end web development"),
     desc: createLocalizedText("Interfaces modernes, performantes et responsives.", "Modern, performant, and responsive interfaces."),
-    items: createLocalizedTextList(
-      [
-        "Sites vitrines & landing pages",
-        "Applications React / Angular",
-        "Intégration de maquettes pixel-perfect",
-        "Optimisation performance & accessibilité",
-      ],
-      [
-        "Showcase websites and landing pages",
-        "React / Angular applications",
-        "Pixel-perfect design integration",
-        "Performance and accessibility optimization",
-      ],
-    ),
+    items: createLocalizedTextList(["Sites vitrines & landing pages", "Applications React / Angular", "Intégration de maquettes pixel-perfect", "Optimisation performance & accessibilité"], ["Showcase websites and landing pages", "React / Angular applications", "Pixel-perfect design integration", "Performance and accessibility optimization"]),
   },
   {
     icon: "🎨",
     title: createLocalizedText("Design UI/UX & Identité Visuelle", "UI/UX design & visual identity"),
     desc: createLocalizedText("Du wireframe à la charte graphique complète.", "From wireframes to complete brand guidelines."),
-    items: createLocalizedTextList(
-      [
-        "Wireframes & prototypes interactifs",
-        "Design d'interfaces web & mobile",
-        "Logos & charte graphique",
-        "Supports marketing & bannières",
-      ],
-      [
-        "Wireframes and interactive prototypes",
-        "Web and mobile interface design",
-        "Logos and brand guidelines",
-        "Marketing assets and banners",
-      ],
-    ),
+    items: createLocalizedTextList(["Wireframes & prototypes interactifs", "Design d'interfaces web & mobile", "Logos & charte graphique", "Supports marketing & bannières"], ["Wireframes and interactive prototypes", "Web and mobile interface design", "Logos and brand guidelines", "Marketing assets and banners"]),
   },
   {
     icon: "📱",
     title: createLocalizedText("Applications Mobiles", "Mobile applications"),
     desc: createLocalizedText("Du concept au déploiement, cross-platform ou natif.", "From concept to deployment, cross-platform or native."),
-    items: createLocalizedTextList(
-      [
-        "Applications Flutter (Android & iOS)",
-        "Applications Android natives (Kotlin)",
-        "Architecture MVVM & intégration API",
-        "UI/UX mobile",
-      ],
-      [
-        "Flutter applications (Android & iOS)",
-        "Native Android applications (Kotlin)",
-        "MVVM architecture and API integration",
-        "Mobile UI/UX",
-      ],
-    ),
+    items: createLocalizedTextList(["Applications Flutter (Android & iOS)", "Applications Android natives (Kotlin)", "Architecture MVVM & intégration API", "UI/UX mobile"], ["Flutter applications (Android & iOS)", "Native Android applications (Kotlin)", "MVVM architecture and API integration", "Mobile UI/UX"]),
   },
   {
     icon: "🤝",
     title: createLocalizedText("Consultation & Support Numérique", "Consulting & digital support"),
     desc: createLocalizedText("Accompagnement personnalisé pour vos projets.", "Personalized support for your projects."),
-    items: createLocalizedTextList(
-      [
-        "Audit & recommandations web",
-        "Formation équipes & transfert de connaissances",
-        "Support technique & suivi de projet",
-        "Community management",
-      ],
-      [
-        "Web audit and recommendations",
-        "Team training and knowledge transfer",
-        "Technical support and project follow-up",
-        "Community management",
-      ],
-    ),
+    items: createLocalizedTextList(["Audit & recommandations web", "Formation équipes & transfert de connaissances", "Support technique & suivi de projet", "Community management"], ["Web audit and recommendations", "Team training and knowledge transfer", "Technical support and project follow-up", "Community management"]),
   },
 ];
 
-// Déclare les entrées de formation localisées.
 const LOCALIZED_EDUCATION: LocalizedEducationEntry[] = [
   {
     year: "2025",
@@ -926,7 +604,6 @@ const LOCALIZED_EDUCATION: LocalizedEducationEntry[] = [
   },
 ];
 
-// Déclare les langues localisées.
 const LOCALIZED_LANGUAGES: LocalizedLanguageEntry[] = [
   {
     lang: createLocalizedText("Français", "French"),
@@ -938,7 +615,6 @@ const LOCALIZED_LANGUAGES: LocalizedLanguageEntry[] = [
   },
 ];
 
-// Déclare le contenu texte localisé des pages du portfolio.
 const LOCALIZED_PORTFOLIO_COPY: Record<PortfolioLocale, PortfolioCopy> = {
   fr: {
     home: {
@@ -1064,86 +740,57 @@ const LOCALIZED_PORTFOLIO_COPY: Record<PortfolioLocale, PortfolioCopy> = {
   },
 };
 
-// Exporte l’adresse email de contact.
 export const CONTACT_EMAIL = "billymarcelin@gmail.com";
-
-// Exporte le numéro de téléphone de contact.
 export const CONTACT_PHONE = "+1 514 549 4732";
-
-// Exporte l’URL GitHub visible.
 export const GITHUB_URL = "https://github.com/BillyMarcelin";
 
-// Déclare un helper minimal pour normaliser la locale demandée.
 export function normalizePortfolioLocale(locale?: string | null): PortfolioLocale {
-  // Retourne anglais seulement quand la locale demandée vaut en.
   return locale === "en" ? "en" : "fr";
 }
 
-// Déclare un helper minimal pour lire un texte localisé.
 function readLocalizedText(value: LocalizedText, locale: PortfolioLocale): string {
-  // Retourne le texte de la locale demandée.
   return value[locale];
 }
 
-// Déclare un helper minimal pour lire une liste localisée.
 function readLocalizedTextList(value: LocalizedTextList, locale: PortfolioLocale): string[] {
-  // Retourne une copie mutable de la liste localisée.
   return [...value[locale]];
 }
 
-// Exporte les liens de navigation localisés.
 export function getLocalizedNavItems(locale?: string | null): NavItem[] {
-  // Normalise la locale demandée.
   const resolvedLocale = normalizePortfolioLocale(locale);
-  // Retourne les liens localisés.
   return LOCALIZED_NAV_ITEMS.map((item) => ({
     label: readLocalizedText(item.label, resolvedLocale),
     id: item.id,
   }));
 }
 
-// Exporte la description localisée du hero.
 export function getLocalizedHeroDescription(locale?: string | null): string {
-  // Retourne la description localisée du hero.
   return readLocalizedText(LOCALIZED_HERO_DESCRIPTION, normalizePortfolioLocale(locale));
 }
 
-// Exporte les statistiques localisées du hero.
 export function getLocalizedHeroStats(locale?: string | null): HeroStat[] {
-  // Normalise la locale demandée.
   const resolvedLocale = normalizePortfolioLocale(locale);
-  // Retourne les statistiques localisées du hero.
   return LOCALIZED_HERO_STATS.map((item) => [item.value, readLocalizedText(item.label, resolvedLocale)] as const);
 }
 
-// Exporte les paragraphes localisés de la section à propos.
 export function getLocalizedAboutParagraphs(locale?: string | null): string[] {
-  // Retourne les paragraphes localisés.
   return readLocalizedTextList(LOCALIZED_ABOUT_PARAGRAPHS, normalizePortfolioLocale(locale));
 }
 
-// Exporte les compétences localisées.
 export function getLocalizedSkills(locale?: string | null): Skill[] {
-  // Normalise la locale demandée.
   const resolvedLocale = normalizePortfolioLocale(locale);
-  // Retourne les compétences localisées.
   return LOCALIZED_SKILLS.map((skill) => ({
     name: readLocalizedText(skill.name, resolvedLocale),
     level: skill.level,
   }));
 }
 
-// Exporte les outils localisés.
 export function getLocalizedTools(locale?: string | null): string[] {
-  // Retourne les outils localisés.
   return readLocalizedTextList(LOCALIZED_TOOLS, normalizePortfolioLocale(locale));
 }
 
-// Exporte les projets localisés.
 export function getLocalizedProjects(locale?: string | null): Project[] {
-  // Normalise la locale demandée.
   const resolvedLocale = normalizePortfolioLocale(locale);
-  // Retourne les projets localisés.
   return LOCALIZED_PROJECTS.map((project) => ({
     id: project.id,
     slug: project.slug,
@@ -1166,27 +813,13 @@ export function getLocalizedProjects(locale?: string | null): Project[] {
   }));
 }
 
-// Exporte un projet localisé par slug.
 export function getLocalizedProjectBySlug(slug: string, locale?: string | null): Project | undefined {
-  // Déclare la liste localisée des projets.
   const localizedProjects = getLocalizedProjects(locale);
-  // Parcourt les projets localisés un à un.
-  for (const project of localizedProjects) {
-    // Retourne immédiatement le projet si le slug correspond.
-    if (project.slug === slug) {
-      // Retourne le projet correspondant.
-      return project;
-    }
-  }
-  // Retourne undefined si aucun projet ne correspond.
-  return undefined;
+  return localizedProjects.find((project) => project.slug === slug);
 }
 
-// Exporte les expériences localisées.
 export function getLocalizedExperiences(locale?: string | null): Experience[] {
-  // Normalise la locale demandée.
   const resolvedLocale = normalizePortfolioLocale(locale);
-  // Retourne les expériences localisées.
   return LOCALIZED_EXPERIENCES.map((experience) => ({
     id: experience.id,
     slug: experience.slug,
@@ -1200,11 +833,8 @@ export function getLocalizedExperiences(locale?: string | null): Experience[] {
   }));
 }
 
-// Exporte les services localisés.
 export function getLocalizedServices(locale?: string | null): Service[] {
-  // Normalise la locale demandée.
   const resolvedLocale = normalizePortfolioLocale(locale);
-  // Retourne les services localisés.
   return LOCALIZED_SERVICES.map((service) => ({
     icon: service.icon,
     title: readLocalizedText(service.title, resolvedLocale),
@@ -1213,11 +843,8 @@ export function getLocalizedServices(locale?: string | null): Service[] {
   }));
 }
 
-// Exporte les entrées de formation localisées.
 export function getLocalizedEducation(locale?: string | null): EducationEntry[] {
-  // Normalise la locale demandée.
   const resolvedLocale = normalizePortfolioLocale(locale);
-  // Retourne les entrées de formation localisées.
   return LOCALIZED_EDUCATION.map((entry) => ({
     year: entry.year,
     degree: readLocalizedText(entry.degree, resolvedLocale),
@@ -1225,44 +852,31 @@ export function getLocalizedEducation(locale?: string | null): EducationEntry[] 
   }));
 }
 
-// Exporte les langues localisées.
 export function getLocalizedLanguages(locale?: string | null): LanguageEntry[] {
-  // Normalise la locale demandée.
   const resolvedLocale = normalizePortfolioLocale(locale);
-  // Retourne les langues localisées.
   return LOCALIZED_LANGUAGES.map((entry) => ({
     lang: readLocalizedText(entry.lang, resolvedLocale),
     level: readLocalizedText(entry.level, resolvedLocale),
   }));
 }
 
-// Exporte le contenu texte localisé du portfolio.
 export function getLocalizedPortfolioCopy(locale?: string | null): PortfolioCopy {
-  // Retourne le contenu texte localisé.
   return LOCALIZED_PORTFOLIO_COPY[normalizePortfolioLocale(locale)];
 }
 
-// Exporte le contenu texte localisé de la page d’accueil.
 export function getLocalizedHomePageCopy(locale?: string | null): HomePageCopy {
-  // Retourne le contenu texte localisé de l’accueil.
   return getLocalizedPortfolioCopy(locale).home;
 }
 
-// Exporte le contenu texte localisé de la page liste projets.
 export function getLocalizedProjectsPageCopy(locale?: string | null): ProjectsPageCopy {
-  // Retourne le contenu texte localisé de la page liste projets.
   return getLocalizedPortfolioCopy(locale).projectsPage;
 }
 
-// Exporte le contenu texte localisé de la page détail projet.
 export function getLocalizedProjectDetailPageCopy(locale?: string | null): ProjectDetailPageCopy {
-  // Retourne le contenu texte localisé de la page détail projet.
   return getLocalizedPortfolioCopy(locale).projectDetailPage;
 }
 
-// Exporte le paquet de données localisées du portfolio.
 export function getLocalizedPortfolioData(locale?: string | null) {
-  // Retourne toutes les données localisées du portfolio.
   return {
     locale: normalizePortfolioLocale(locale),
     navItems: getLocalizedNavItems(locale),
@@ -1283,41 +897,18 @@ export function getLocalizedPortfolioData(locale?: string | null) {
   };
 }
 
-// Exporte le projet français par slug pour compatibilité minimale.
 export function getProjectBySlug(slug: string): Project | undefined {
-  // Retourne le projet français correspondant au slug.
   return getLocalizedProjectBySlug(slug, "fr");
 }
 
-// Exporte les liens visibles de navigation en français pour compatibilité.
 export const NAV_ITEMS: NavItem[] = getLocalizedNavItems("fr");
-
-// Exporte la description visible du hero en français pour compatibilité.
 export const HERO_DESCRIPTION = getLocalizedHeroDescription("fr");
-
-// Exporte les statistiques rapides visibles sous le hero en français pour compatibilité.
 export const HERO_STATS: HeroStat[] = getLocalizedHeroStats("fr");
-
-// Exporte les paragraphes visibles de la section À propos en français pour compatibilité.
 export const ABOUT_PARAGRAPHS: string[] = getLocalizedAboutParagraphs("fr");
-
-// Exporte les compétences visibles en français pour compatibilité.
 export const SKILLS: Skill[] = getLocalizedSkills("fr");
-
-// Exporte les outils visibles en français pour compatibilité.
 export const TOOLS: string[] = getLocalizedTools("fr");
-
-// Exporte les projets visibles en français pour compatibilité.
 export const PROJECTS: Project[] = getLocalizedProjects("fr");
-
-// Exporte les expériences visibles en français pour compatibilité.
 export const EXPERIENCES: Experience[] = getLocalizedExperiences("fr");
-
-// Exporte les services visibles en français pour compatibilité.
 export const SERVICES: Service[] = getLocalizedServices("fr");
-
-// Exporte les entrées visibles de formation en français pour compatibilité.
 export const EDUCATION: EducationEntry[] = getLocalizedEducation("fr");
-
-// Exporte les langues visibles en français pour compatibilité.
 export const LANGUAGES: LanguageEntry[] = getLocalizedLanguages("fr");
