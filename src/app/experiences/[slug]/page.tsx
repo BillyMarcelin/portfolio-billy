@@ -1,11 +1,20 @@
 // Importe le composant Link de Next.js pour la navigation interne.
 import Link from "next/link";
 
+// Importe le type ReactNode pour typer proprement le contenu enfant.
+import type { ReactNode } from "react";
+
 // Importe la fonction notFound de Next.js pour retourner une 404 propre.
 import { notFound } from "next/navigation";
 
-// Importe les données centralisées des expériences.
-import { EXPERIENCES } from "@/data/portfolio";
+// Importe le helper centralisé pour lire les expériences localisées.
+import { getLocalizedExperiences } from "@/data/portfolio";
+
+// Importe le helper serveur qui lit la langue courante.
+import { getCurrentLocale } from "@/lib/locale";
+
+// Importe le type de langue supportée.
+import type { SupportedLocale } from "@/lib/locale";
 
 // Déclare la palette minimale locale alignée sur l'identité déjà validée.
 const S = {
@@ -34,10 +43,99 @@ type ExperienceDetailPageProps = {
   }>;
 };
 
+// Déclare le type minimal de la copie localisée de la page détail expérience.
+type ExperienceDetailPageCopy = {
+  // Déclare le libellé de retour vers l’accueil.
+  backToHomeLabel: string;
+  // Déclare le libellé de retour vers les autres expériences.
+  backToExperiencesLabel: string;
+  // Déclare l’étiquette haute de la page.
+  pageEyebrowLabel: string;
+  // Déclare le libellé de la structure.
+  structureLabel: string;
+  // Déclare le libellé du rôle.
+  roleLabel: string;
+  // Déclare le libellé de la période.
+  periodLabel: string;
+  // Déclare le libellé de la section résumé.
+  summaryLabel: string;
+  // Déclare le libellé de la section contexte.
+  contextLabel: string;
+  // Déclare le libellé de la section contributions.
+  contributionsLabel: string;
+  // Déclare le libellé de la section navigation.
+  navigationLabel: string;
+  // Déclare le libellé de la section slug.
+  slugLabel: string;
+  // Déclare le libellé de la section identité éditoriale.
+  editorialIdentityLabel: string;
+};
+
+// Déclare la copie localisée minimale de la page détail expérience.
+const EXPERIENCE_DETAIL_LOCAL_COPY: Record<SupportedLocale, ExperienceDetailPageCopy> = {
+  // Déclare la copie française.
+  fr: {
+    // Déclare le libellé de retour vers l’accueil.
+    backToHomeLabel: "Retour à l’accueil",
+    // Déclare le libellé de retour vers les autres expériences.
+    backToExperiencesLabel: "Voir les autres expériences",
+    // Déclare l’étiquette haute de la page.
+    pageEyebrowLabel: "Expérience",
+    // Déclare le libellé de la structure.
+    structureLabel: "Structure",
+    // Déclare le libellé du rôle.
+    roleLabel: "Rôle",
+    // Déclare le libellé de la période.
+    periodLabel: "Période",
+    // Déclare le libellé de la section résumé.
+    summaryLabel: "Résumé",
+    // Déclare le libellé de la section contexte.
+    contextLabel: "Contexte",
+    // Déclare le libellé de la section contributions.
+    contributionsLabel: "Contributions",
+    // Déclare le libellé de la section navigation.
+    navigationLabel: "Navigation",
+    // Déclare le libellé de la section slug.
+    slugLabel: "Slug",
+    // Déclare le libellé de la section identité éditoriale.
+    editorialIdentityLabel: "Identité éditoriale",
+  },
+  // Déclare la copie anglaise.
+  en: {
+    // Déclare le libellé de retour vers l’accueil.
+    backToHomeLabel: "Back to home",
+    // Déclare le libellé de retour vers les autres expériences.
+    backToExperiencesLabel: "See other experiences",
+    // Déclare l’étiquette haute de la page.
+    pageEyebrowLabel: "Experience",
+    // Déclare le libellé de la structure.
+    structureLabel: "Organization",
+    // Déclare le libellé du rôle.
+    roleLabel: "Role",
+    // Déclare le libellé de la période.
+    periodLabel: "Period",
+    // Déclare le libellé de la section résumé.
+    summaryLabel: "Summary",
+    // Déclare le libellé de la section contexte.
+    contextLabel: "Context",
+    // Déclare le libellé de la section contributions.
+    contributionsLabel: "Contributions",
+    // Déclare le libellé de la section navigation.
+    navigationLabel: "Navigation",
+    // Déclare le libellé de la section slug.
+    slugLabel: "Slug",
+    // Déclare le libellé de la section identité éditoriale.
+    editorialIdentityLabel: "Editorial identity",
+  },
+};
+
 // Exporte les paramètres statiques afin de générer les pages expérience connues.
 export function generateStaticParams() {
+  // Lit les expériences à partir de la source localisée française.
+  const experiences = getLocalizedExperiences("fr");
+
   // Retourne tous les slugs disponibles à partir des données centralisées.
-  return EXPERIENCES.map((experience) => ({
+  return experiences.map((experience) => ({
     // Expose le slug attendu par la route dynamique.
     slug: experience.slug,
   }));
@@ -53,7 +151,7 @@ function DetailSection({
   // Déclare le type du titre.
   title: string;
   // Déclare le type du contenu enfant.
-  children: React.ReactNode;
+  children: ReactNode;
 }) {
   // Retourne un bloc de contenu cohérent avec la page.
   return (
@@ -103,8 +201,17 @@ export default async function ExperienceDetailPage({ params }: ExperienceDetailP
   // Attend la résolution des paramètres de route.
   const { slug } = await params;
 
+  // Lit la langue courante côté serveur.
+  const currentLocale: SupportedLocale = await getCurrentLocale();
+
+  // Lit la copie localisée minimale de la page.
+  const pageCopy = EXPERIENCE_DETAIL_LOCAL_COPY[currentLocale];
+
+  // Lit les expériences dans la langue active.
+  const experiences = getLocalizedExperiences(currentLocale);
+
   // Recherche l’expérience correspondant au slug courant.
-  const experience = EXPERIENCES.find((item) => item.slug === slug);
+  const experience = experiences.find((item) => item.slug === slug);
 
   // Retourne une 404 propre si l’expérience n’existe pas.
   if (!experience) {
@@ -188,12 +295,12 @@ export default async function ExperienceDetailPage({ params }: ExperienceDetailP
           >
             {/* Affiche le retour vers l’accueil. */}
             <Link href="/" className="liq-btn secondary">
-              <span>Retour à l’accueil</span>
+              <span>{pageCopy.backToHomeLabel}</span>
             </Link>
 
             {/* Affiche le saut direct vers les expériences de l’accueil. */}
             <Link href="/#experience" className="liq-btn primary">
-              <span>Voir les autres expériences</span>
+              <span>{pageCopy.backToExperiencesLabel}</span>
             </Link>
           </div>
         </div>
@@ -242,7 +349,7 @@ export default async function ExperienceDetailPage({ params }: ExperienceDetailP
                   marginBottom: 16,
                 }}
               >
-                Expérience
+                {pageCopy.pageEyebrowLabel}
               </div>
 
               {/* Affiche le titre principal de l’expérience. */}
@@ -338,7 +445,7 @@ export default async function ExperienceDetailPage({ params }: ExperienceDetailP
                   marginBottom: 10,
                 }}
               >
-                Structure
+                {pageCopy.structureLabel}
               </div>
 
               {/* Affiche la valeur. */}
@@ -374,7 +481,7 @@ export default async function ExperienceDetailPage({ params }: ExperienceDetailP
                   marginBottom: 10,
                 }}
               >
-                Rôle
+                {pageCopy.roleLabel}
               </div>
 
               {/* Affiche la valeur. */}
@@ -410,7 +517,7 @@ export default async function ExperienceDetailPage({ params }: ExperienceDetailP
                   marginBottom: 10,
                 }}
               >
-                Période
+                {pageCopy.periodLabel}
               </div>
 
               {/* Affiche la valeur. */}
@@ -447,7 +554,7 @@ export default async function ExperienceDetailPage({ params }: ExperienceDetailP
             }}
           >
             {/* Déclare la section résumé. */}
-            <DetailSection title="Résumé">
+            <DetailSection title={pageCopy.summaryLabel}>
               {/* Affiche le résumé détaillé court de l’expérience. */}
               <p
                 // Applique le style du paragraphe.
@@ -463,7 +570,7 @@ export default async function ExperienceDetailPage({ params }: ExperienceDetailP
             </DetailSection>
 
             {/* Déclare la section contexte. */}
-            <DetailSection title="Contexte">
+            <DetailSection title={pageCopy.contextLabel}>
               {/* Affiche le contexte de l’expérience. */}
               <p
                 // Applique le style du paragraphe.
@@ -479,7 +586,7 @@ export default async function ExperienceDetailPage({ params }: ExperienceDetailP
             </DetailSection>
 
             {/* Déclare la section contributions. */}
-            <DetailSection title="Contributions">
+            <DetailSection title={pageCopy.contributionsLabel}>
               {/* Déclare la liste des contributions. */}
               <ul
                 // Applique le style de la liste.
@@ -532,7 +639,7 @@ export default async function ExperienceDetailPage({ params }: ExperienceDetailP
             }}
           >
             {/* Déclare la section navigation. */}
-            <DetailSection title="Navigation">
+            <DetailSection title={pageCopy.navigationLabel}>
               {/* Déclare la zone des actions latérales. */}
               <div
                 // Applique le style des actions latérales.
@@ -544,18 +651,18 @@ export default async function ExperienceDetailPage({ params }: ExperienceDetailP
               >
                 {/* Affiche le retour vers l’accueil. */}
                 <Link href="/" className="liq-btn secondary">
-                  <span>Retour à l’accueil</span>
+                  <span>{pageCopy.backToHomeLabel}</span>
                 </Link>
 
                 {/* Affiche le retour vers la section expérience. */}
                 <Link href="/#experience" className="liq-btn primary">
-                  <span>Retour à la section expérience</span>
+                  <span>{pageCopy.backToExperiencesLabel}</span>
                 </Link>
               </div>
             </DetailSection>
 
             {/* Déclare la section slug. */}
-            <DetailSection title="Slug">
+            <DetailSection title={pageCopy.slugLabel}>
               {/* Affiche le slug de l’expérience. */}
               <div
                 // Applique le style du bloc slug.
@@ -573,7 +680,7 @@ export default async function ExperienceDetailPage({ params }: ExperienceDetailP
             </DetailSection>
 
             {/* Déclare la section identité éditoriale. */}
-            <DetailSection title="Identité éditoriale">
+            <DetailSection title={pageCopy.editorialIdentityLabel}>
               {/* Déclare la liste d’identité. */}
               <div
                 // Applique le style de la liste d’identité.
@@ -596,7 +703,7 @@ export default async function ExperienceDetailPage({ params }: ExperienceDetailP
                       marginBottom: 6,
                     }}
                   >
-                    Structure
+                    {pageCopy.structureLabel}
                   </div>
 
                   {/* Affiche la valeur. */}
@@ -626,7 +733,7 @@ export default async function ExperienceDetailPage({ params }: ExperienceDetailP
                       marginBottom: 6,
                     }}
                   >
-                    Rôle
+                    {pageCopy.roleLabel}
                   </div>
 
                   {/* Affiche la valeur. */}
