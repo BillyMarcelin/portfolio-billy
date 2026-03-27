@@ -512,7 +512,7 @@ const LOCALIZED_PROJECTS: LocalizedProject[] = [
             "Capture du module support psychologique de la Fondation AloTOYA",
             "Screenshot of the psychological support module of the AloTOYA Foundation",
           ),
-          caption: createLocalizedText("Module Support Psychologique", "Psychologique Support module"),
+          caption: createLocalizedText("Module Support Psychologique", "Psychological Support module"),
       },
     ],
   },
@@ -553,19 +553,23 @@ const LOCALIZED_PROJECTS: LocalizedProject[] = [
     tags: createLocalizedTextList(["Kotlin", "Android", "MVVM", "Retrofit"], ["Kotlin", "Android", "MVVM", "Retrofit"]),
     screenshots: [
       {
-        src: "/images/projects/louemonchar/ecran-01.jpg",
-        alt: createLocalizedText("Capture de la connexion de l’application LoueMonChar", "Screenshot of the LoueMonChar sign-in screen"),
-        caption: createLocalizedText("Connexion", "Sign in"),
+        src: "/images/projects/louemonchar/cover.webp",
+        alt: createLocalizedText("Capture du logo de l’application LoueMonChar", "Screenshot of the LoueMonChar logo"),
+        caption: createLocalizedText("Logo", "Logo"),
       },
       {
-        src: "/images/projects/louemonchar/ecran-02.jpg",
-        alt: createLocalizedText("Capture du catalogue de véhicules de l’application LoueMonChar", "Screenshot of the LoueMonChar vehicle catalog"),
-        caption: createLocalizedText("Catalogue véhicules", "Vehicle catalog"),
+        src: "/images/projects/louemonchar/marques.webp",
+        alt: createLocalizedText(
+            "Capture du catalogue des logos des véhicules de l’application LoueMonChar",
+            "Screenshot of the LoueMonChar vehicle catalog"),
+        caption: createLocalizedText("Catalogue des logos des véhicules", "Vehicle catalog logos"),
       },
       {
-        src: "/images/projects/louemonchar/ecran-03.jpg",
-        alt: createLocalizedText("Capture du flux de réservation de l’application LoueMonChar", "Screenshot of the LoueMonChar booking flow"),
-        caption: createLocalizedText("Réservation", "Booking"),
+        src: "/images/projects/louemonchar/cars.webp",
+        alt: createLocalizedText(
+            "Capture du design de la page des véhicules de l’application LoueMonChar",
+            "Screenshot of the vehicle page design in the LoueMonChar app"),
+        caption: createLocalizedText("véhicules", "Vehicle"),
       },
     ],
   },
