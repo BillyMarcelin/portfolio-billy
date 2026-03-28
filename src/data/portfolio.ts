@@ -313,15 +313,11 @@ const LOCALIZED_PROJECTS: LocalizedProject[] = [
         caption: createLocalizedText("Site web", "Website"),
       },
       {
-        src: "/images/projects/afpec/documents.webp",
-        alt: createLocalizedText("Capture des documents AFPEC", "AFPEC document screenshot"),
-        caption: createLocalizedText("Documents", "Documents"),
+        src: "/images/projects/afpec/website2.webp",
+        alt: createLocalizedText("Capture du site web AFPEC", "AFPEC website screenshot"),
+        caption: createLocalizedText("Site web", "Website"),
       },
-      {
-        src: "/images/projects/afpec/banner.webp",
-        alt: createLocalizedText("Bannière du projet AFPEC", "AFPEC project banner"),
-        caption: createLocalizedText("Bannière", "Banner"),
-      },
+
     ],
   },
   {
@@ -349,20 +345,11 @@ const LOCALIZED_PROJECTS: LocalizedProject[] = [
         caption: createLocalizedText("Site web", "Website"),
       },
       {
-        src: "/images/projects/maison-menagere-anne-marie-desvarieux/documents.webp",
+        src: "/images/projects/maison-menagere-anne-marie-desvarieux/trifold.webp",
         alt: createLocalizedText("Capture des documents Maison Ménagère Anne Marie Desvarieux", "Maison Ménagère Anne Marie Desvarieux document screenshot"),
         caption: createLocalizedText("Documents", "Documents"),
       },
-      {
-        src: "/images/projects/maison-menagere-anne-marie-desvarieux/flyer.webp",
-        alt: createLocalizedText("Flyer Maison Ménagère Anne Marie Desvarieux", "Maison Ménagère Anne Marie Desvarieux flyer"),
-        caption: createLocalizedText("Flyer", "Flyer"),
-      },
-      {
-        src: "/images/projects/maison-menagere-anne-marie-desvarieux/banner.webp",
-        alt: createLocalizedText("Bannière Maison Ménagère Anne Marie Desvarieux", "Maison Ménagère Anne Marie Desvarieux banner"),
-        caption: createLocalizedText("Bannière", "Banner"),
-      },
+
     ],
   },
   {
@@ -628,7 +615,7 @@ const LOCALIZED_PORTFOLIO_COPY: Record<PortfolioLocale, PortfolioCopy> = {
       aboutSectionLabel: "À propos",
       aboutTitleLine1: "Développeur, Designer,",
       aboutTitleLine2: "double compétence.",
-      experienceSectionLabel: "Parcours",
+      experienceSectionLabel: "Parcours Professionnel",
       experienceTitleLine1: "Expérience &",
       experienceTitleLine2: "Trajectoire",
       projectsSectionLabel: "Réalisations",
@@ -689,7 +676,7 @@ const LOCALIZED_PORTFOLIO_COPY: Record<PortfolioLocale, PortfolioCopy> = {
       aboutSectionLabel: "About",
       aboutTitleLine1: "Developer, Designer,",
       aboutTitleLine2: "dual expertise.",
-      experienceSectionLabel: "Journey",
+      experienceSectionLabel: "Professional Background",
       experienceTitleLine1: "Experience &",
       experienceTitleLine2: "Trajectory",
       projectsSectionLabel: "Work",
